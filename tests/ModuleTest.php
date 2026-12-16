@@ -504,7 +504,7 @@ class ModuleTest extends TestCase
         $this->givenRegistrationWorks();
         $this->server->on('POST', '/domains/register', 400, [
             'success' => false,
-            'error' => 'WHOIS privacy is not available for this TLD. For Vautron TLDs use the contact-level WHOIS protection flag instead.'
+            'error' => 'WHOIS privacy is not available for this TLD. Use the contact-level WHOIS protection flag instead.'
         ], 1);
 
         $this->module->addService($this->makePackage(), $this->orderVars(['configoptions' => ['id_protection' => 1]]));
