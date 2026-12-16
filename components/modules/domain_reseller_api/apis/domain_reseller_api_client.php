@@ -342,7 +342,7 @@ class DomainResellerApiClient
     }
 
     /**
-     * Enables or disables WHOIS privacy (OpenProvider routed TLDs, natural persons only)
+     * Enables or disables WHOIS privacy (supported TLDs, natural persons only)
      *
      * @param string $domain The domain name
      * @param bool $enabled True to enable WHOIS privacy

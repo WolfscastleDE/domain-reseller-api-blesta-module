@@ -855,7 +855,7 @@ class DomainResellerApi extends RegistrarModule
      *  - contacts An array of owner (required), admin, tech, billing contact handles
      *  - years The registration period (1-10)
      *  - nameservers A list of nameservers (at least two, otherwise the managed DNS is used)
-     *  - whois_privacy True to request WHOIS privacy (OpenProvider routed TLDs, natural persons only)
+     *  - whois_privacy True to request WHOIS privacy (supported TLDs, natural persons only)
      *  - skip_availability_check True if the premium/availability check was already done
      * @return bool True if the domain was successfully registered, false otherwise
      */
@@ -921,7 +921,7 @@ class DomainResellerApi extends RegistrarModule
      *
      *  - auth The auth (EPP) code
      *  - contacts An array of owner (required), admin, tech, billing contact handles
-     *  - whois_privacy True to request WHOIS privacy (OpenProvider routed TLDs, natural persons only)
+     *  - whois_privacy True to request WHOIS privacy (supported TLDs, natural persons only)
      * @return bool True if the transfer was successfully initiated, false otherwise
      */
     public function transferDomain($domain, $module_row_id = null, array $vars = [])
@@ -3099,7 +3099,7 @@ class DomainResellerApi extends RegistrarModule
     /**
      * Submits a registration/transfer, retrying without WHOIS privacy where the TLD does not support it
      *
-     * WHOIS privacy is only offered for OpenProvider routed TLDs; other TLDs use the registry
+     * WHOIS privacy is only offered for supported TLDs; other TLDs use the registry
      * protection flag of the owner contact, which is already set in that case.
      *
      * @param DomainResellerApiClient $api The API client
@@ -3125,8 +3125,8 @@ class DomainResellerApi extends RegistrarModule
     /**
      * Enables or disables ID protection of a domain
      *
-     * Uses WHOIS privacy where the TLD supports it (OpenProvider routed TLDs, natural person
-     * owners). Otherwise (HTTP 400) the registry protection flag of the owner contact is used.
+     * Uses WHOIS privacy where the TLD supports it (natural person
+     * owners only). Otherwise (HTTP 400) the registry protection flag of the owner contact is used.
      *
      * @param stdClass $row The module row
      * @param string $domain The domain

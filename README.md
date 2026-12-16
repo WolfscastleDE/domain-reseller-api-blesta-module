@@ -31,7 +31,7 @@ Blesta Domain Manager.
   Restricted keys need the scopes `domains`, `contacts`, `dns` and `pricing` (`billing:read` is only
   used to show the wallet balance).
 - A Domain Reseller API version that accepts contacts of type `person` without an organisation
-  (natural persons are created without one, as with DENIC, OpenProvider and Vautron/BDOM).
+  (natural persons are created without one).
 
 ## Installation
 
